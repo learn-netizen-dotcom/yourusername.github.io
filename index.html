@@ -4,65 +4,218 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="google-site-verification" content="H5yzs4R-Z-OH1MLOrgFO2pg7uEWumI5PYaufHs6rGFQ" />
-  <title>EW — Official Website</title>
-  <meta name="description" content="Official Page of Arete Caldarium">
+  <title>EW — Arete Caldarium</title>
+  <meta name="description" content="Official academic-style personal homepage, biography, research notes, scheduled newsfeed, and contact mailbox of EW.">
   <link rel="canonical" href="https://aretecaldarium.io">
+  <!-- Replace ca-pub-XXXXXXXXXXXXXXXX with your AdSense Publisher ID once approved -->
+  <!-- <script async src="https://googlesyndication.com" crossorigin="anonymous"></script> -->
+  <style>
+    :root {
+      --bg: #ffffff;
+      --surface: #f6f8fa;
+      --border: #d0d7de;
+      --text: #1f2328;
+      --muted: #57606a;
+      --accent: #0969da;
+    }
+    * { box-sizing: border-box; }
+    body {
+      font-family: Georgia, "Times New Roman", "Noto Serif TC", serif;
+      max-width: 820px;
+      margin: 32px auto;
+      padding: 0 20px;
+      line-height: 1.65;
+      background: var(--bg);
+      color: var(--text);
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    hr { border: 0; border-top: 1px solid var(--border); margin: 22px 0; }
+    .profile-top { display: flex; gap: 20px; align-items: flex-start; flex-wrap: wrap; }
+    .portrait {
+      width: 128px; height: 156px; object-fit: cover;
+      border: 1px solid var(--border); background: var(--surface);
+    }
+    .dir-nav {
+      font-size: 0.94rem; margin-top: 14px; padding: 8px 0;
+      border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
+    }
+    h1 { margin: 0 0 4px; font-size: 1.7rem; }
+    h2 { font-size: 1.18rem; margin: 0 0 10px; border-bottom: 1px solid var(--border); padding-bottom: 4px; }
+    article {
+      background: var(--surface); border: 1px solid var(--border);
+      padding: 12px 16px; margin-bottom: 12px;
+    }
+    .translatable:hover { background: #eef6ff; }
+    input, textarea {
+      width: 100%; max-width: 480px; padding: 8px 10px;
+      margin: 4px 0 10px; border: 1px solid var(--border); font-family: inherit;
+    }
+    button {
+      background: var(--surface); color: var(--text);
+      border: 1px solid var(--border); padding: 6px 14px;
+      font-family: inherit; cursor: pointer;
+    }
+    button:hover { border-color: var(--accent); color: var(--accent); }
+    body.wiki-editing [data-editable="true"] {
+      outline: 1px dashed var(--accent); padding: 4px 8px; background: #f0f7ff;
+    }
+    #wiki-toolbar {
+      display: none; position: sticky; top: 8px; z-index: 8000;
+      background: #eef6ff; border: 1px solid var(--accent);
+      padding: 8px 12px; margin-bottom: 16px; gap: 8px; flex-wrap: wrap; align-items: center;
+    }
+    body.wiki-editing #wiki-toolbar { display: flex; }
+    #translate-popup {
+      display: none; position: fixed; z-index: 9500;
+      background: #ffffff; border: 1px solid var(--accent);
+      padding: 10px 12px; max-width: 340px;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.14); font-size: 0.85rem;
+    }
+    #translate-popup .t-actions { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 6px; }
+    #translate-result { border-top: 1px solid var(--border); padding-top: 6px; color: var(--text); }
+    .schedule-badge { font-size: 0.75rem; color: #9a6700; border: 1px solid #d4a72c; padding: 1px 5px; }
+  </style>
 </head>
 <body>
+  <div id="wiki-toolbar">
+    <strong>[Wiki Edit Mode]</strong>
+    <button type="button" id="wiki-copy">Copy HTML</button>
+    <button type="button" id="wiki-export">Download index.html</button>
+    <button type="button" id="wiki-exit">Exit</button>
+  </div>
+
   <header>
-    <h1>EW</h1><img src="626826155_10234817132343278_5798015952987669161_n.jpg" alt="EW Portrait" width="150">
-    <p>Short one-line bio about who you are and what you do.</p>
-    <nav>
-      <a href="#links">Links</a> |
-      <a href="#newsfeed">Newsfeed</a> |
-      <a href="#subscribe">Subscribe</a> |
-      <a href="#mailbox">Mailbox</a>
+    <div class="profile-top">
+      <img class="portrait" src="626826155_10234817132343278_5798015952987669161_n.jpg" alt="EW Portrait">
+      <div>
+        <h1 data-editable="true">EW</h1>
+        <p class="translatable" data-editable="true" style="margin: 2px 0; color: var(--muted);">
+          Arete Caldarium &middot; Independent Inquiry, Systems &amp; Classical Philosophy
+        </p>
+        <p style="margin: 6px 0 0; font-size: 0.92rem;">
+          Home Page: <a href="https://aretecaldarium.io">aretecaldarium.io</a><br>
+          E-mail: <a href="mailto:hello@aretecaldarium.io">hello@aretecaldarium.io</a>
+        </p>
+      </div>
+    </div>
+    <nav class="dir-nav">
+      <a href="#biography">Biography</a> /
+      <a href="#newsfeed">Newsfeed</a> /
+      <a href="#links">Social &amp; AI Connectors</a> /
+      <a href="#tipjar">打賞 Tip Jar</a> /
+      <a href="#subscribe">Subscribe</a> /
+      <a href="#mailbox">Mailbox</a> /
+      <a href="classified.html">[Classified]</a> /
+      <a href="#edit" id="wiki-toggle">[Edit]</a>
     </nav>
   </header>
-  <hr>
 
   <main>
-    <section id="links">
-      <h2>Links</h2>
-      <ul>
-        <li><a href="https://www.facebook.com/fidetf/" rel="me">Facebook</a></li>
-        <li><a href="https://linkedin.com" rel="me">LinkedIn</a></li>
-      </ul>
+    <section id="biography">
+      <h2>Biography &amp; Focus</h2>
+      <p class="translatable" data-editable="true">
+        Public notebook and structured archive exploring classical texts, technology systems, and cross-lingual knowledge exchange.
+      </p>
     </section>
     <hr>
 
     <section id="newsfeed">
-      <h2>Newsfeed</h2>
-      <article>
-        <h3><time datetime="2026-12-05">2026-11-19</time> — Greetings to the World</h3>
-        <p>坐忘（《莊子·大宗師》）： 「墮肢體，黜聰明，離形去知，同於大通。」</p>
+      <h2>Newsfeed &amp; Facebook Dispatches</h2>
+      <article data-publish="2026-11-19T00:00">
+        <h3 style="margin: 0 0 6px; font-size: 1rem;">
+          <time datetime="2026-11-19">2026-11-19</time> &mdash; Greetings to the World
+        </h3>
+        <p class="translatable" data-editable="true" style="margin: 0;">
+          坐忘（《莊子·大宗師》）： 「墮肢體，黜聰明，離形去知，同於大通。」
+        </p>
       </article>
+      <article data-publish="2026-12-25T09:00">
+        <h3 style="margin: 0 0 6px; font-size: 1rem;">
+          <time datetime="2026-12-25">2026-12-25</time> &mdash; Scheduled Dispatch <span class="schedule-badge">Scheduled</span>
+        </h3>
+        <p class="translatable" data-editable="true" style="margin: 0;">
+          Paste updates from facebook.com/fidetf here or edit directly via [Edit].
+        </p>
+      </article>
+    </section>
+    <hr>
+
+    <section id="links">
+      <h2>Social Profiles, Public AI &amp; Services</h2>
+      <ul>
+        <li><a href="https://x.com" rel="me noopener" target="_blank">X (Twitter)</a></li>
+        <li><a href="https://xiaohongshu.com" rel="me noopener" target="_blank">RedNote (小紅書)</a></li>
+        <li><a href="https://facebook.com" rel="me noopener" target="_blank">Facebook (fidetf)</a></li>
+        <li><a href="https://linkedin.com" rel="me noopener" target="_blank">LinkedIn</a></li>
+        <li><a href="https://heroic.us" rel="noopener" target="_blank">Heroic Social</a></li>
+        <li><a href="https://slasher.tv" rel="noopener" target="_blank">Slasher (Public AI / Community)</a></li>
+        <li><a href="https://deepl.com" rel="noopener" target="_blank">DeepL Translator</a></li>
+        <li><a href="https://github.com" rel="me noopener" target="_blank">GitHub Repository</a></li>
+      </ul>
+    </section>
+    <hr>
+
+    <section id="tipjar">
+      <h2>打賞 / Support This Archive</h2>
+      <p class="translatable" data-editable="true" style="margin: 0 0 8px;">
+        Hong Kong local readers: PayMe / FPS (轉數快). International readers: Ko-fi or GitHub Sponsors.
+      </p>
+      <p style="margin: 0;">
+        <a href="https://ko-fi.com" target="_blank" rel="noopener">Ko-fi (Global Cards / Apple Pay)</a> &middot;
+        <a href="https://github.com" target="_blank" rel="noopener">GitHub Sponsors</a>
+      </p>
     </section>
     <hr>
 
     <section id="subscribe">
       <h2>Subscription</h2>
-      <form action="https://formspree.io/f/xrpkgzqg" method="post">
-        <label for="email">Email:</label>
-        <input type="email" name="email" id="email" placeholder="you@example.com" required>
+      <form class="fs-form" action="https://formspree.io" method="POST">
+        <input type="email" name="email" placeholder="you@example.com" required>
+        <input type="hidden" name="type" value="Subscription">
         <button type="submit">Subscribe</button>
+        <span class="fs-status" style="margin-left: 8px; font-size: 0.88rem;"></span>
       </form>
     </section>
     <hr>
 
     <section id="mailbox">
       <h2>Mailbox</h2>
-      <p>Email me directly at <a href="mailto:hello@aretecaldarium.io">hello@aretecaldarium.io</a> or send a message below:</p>
-      <form action="https://formspree.io/f/xrpkgzqg" method="POST">
-        <textarea name="message" rows="4" cols="40" placeholder="Write your message..." required></textarea><br>
-        <button type="submit">Send</button>
+      <p style="margin: 0 0 8px;">Direct mail: <a href="mailto:hello@aretecaldarium.io">hello@aretecaldarium.io</a></p>
+      <form class="fs-form" action="https://formspree.io" method="POST">
+        <input type="email" name="email" placeholder="Your email" required><br>
+        <textarea name="message" rows="4" placeholder="Write your message..." required></textarea><br>
+        <button type="submit">Send Message</button>
+        <span class="fs-status" style="margin-left: 8px; font-size: 0.88rem;"></span>
       </form>
     </section>
   </main>
 
   <footer>
     <hr>
-    <p>&copy; 2026 EW</p>
+    <p style="font-size: 0.82rem; color: var(--muted);">
+      &copy; 2026 EW &mdash; Arete Caldarium. Original notes licensed under
+      <a href="https://creativecommons.org" target="_blank" rel="license noopener">CC BY-NC-SA 4.0</a>.
+      Classical works (e.g., <em>Zhuangzi</em>) are public domain and attributed to original sources; third-party names and trademarks belong to their respective owners.
+    </p>
   </footer>
-</body>
-</html>
+
+  <div id="translate-popup">
+    <div class="t-actions">
+      <button type="button" data-lang="zh-TW">繁體中文</button>
+      <button type="button" data-lang="en">English</button>
+      <button type="button" data-lang="ja">日本語</button>
+      <a id="deepl-direct" href="https://deepl.com" target="_blank" rel="noopener">DeepL &nearr;</a>
+    </div>
+    <div id="translate-result">Hover or select text to translate.</div>
+  </div>
+
+  <script>
+    function applySchedule() {
+      const now = new Date();
+      const editing = document.body.classList.contains('wiki-editing');
+      document.querySelectorAll('article[data-publish]').forEach(art => {
+        const pub = new Date(art.getAttribute('data-publish'));
+        const badge = art.querySelector('.schedule-badge');
+        if (pub > now && !editing) {
+          art.style.display = 'none';
